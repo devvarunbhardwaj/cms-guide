@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog 17 Nov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D7101A;--ink:#111;--grey:#f3f3f3;--text:#222;--muted:#6b6b6b;--line:#e6e6e6;--bg:#fff;
+  --c-new:#047857;--c-chg:#0369a1;--c-fix:#b45309}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--grey);padding:1px 5px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+.bar .wrap{display:flex;gap:16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;flex:1}
+.bar a{color:#fff;text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8}
+.bar a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:6px}
+.hero{padding:40px 0 16px}
+h1{font:600 clamp(28px,4vw,40px)/1.15 Inter,system-ui,sans-serif;margin:12px 0 14px;max-width:900px}
+h1 i{font:italic 400 1em/1 'Playfair Display',Georgia,serif;color:var(--red)}
+.lede{max-width:720px;color:var(--muted);font-size:17px;margin:0}
+section{padding:40px 0 8px}
+h2{font:600 clamp(22px,3vw,28px)/1.2 Inter,system-ui,sans-serif;margin:8px 0 6px}
+h3{font:600 16px/1.3 Inter,sans-serif;margin:0 0 10px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.stats div{background:var(--grey);padding:18px}
+.stats .num{font:600 30px/1 Inter,sans-serif;margin-bottom:6px}
+.tw{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#fafafa}
+tr:last-child td{border-bottom:0}
+td.f{width:28%}
+td.e{color:var(--muted)}
+.chip{display:inline-block;padding:1px 7px;font-size:11px;font-weight:600;color:#fff;letter-spacing:.04em;margin-right:6px;vertical-align:1px}
+.c-new{background:var(--c-new)}.c-chg{background:var(--c-chg)}.c-fix{background:var(--c-fix)}
+.path{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:16px 0 0}
+.ill{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 18px}
+.ill>div{background:#fff;padding:18px}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ba .arrow{color:var(--red);font-weight:700;font-size:20px}
+.box{border:1px solid var(--line);background:var(--grey);padding:10px;font-size:13px;min-height:54px}
+.box.old{opacity:.65;text-decoration:line-through;text-decoration-color:var(--red)}
+.box.new{background:#fff;border-color:var(--ink)}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+.frames{display:flex;gap:10px;align-items:flex-end}
+.frames div{border:2px solid var(--ink);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--muted)}
+.frames .d{width:120px;height:70px}.frames .t{width:70px;height:90px}.frames .m{width:40px;height:72px}
+.frames .on{border-color:var(--red);color:var(--red)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.flow span.n{border:1px solid var(--ink);padding:6px 10px;background:#fff}
+.flow span.a{color:var(--red);font-weight:700}
+.warn{border-left:4px solid var(--red);background:var(--grey);padding:14px 18px;margin:0 0 12px}
+.warn b{color:var(--ink)}
+details{border:1px solid var(--line);margin-top:12px}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;background:#fafafa}
+footer{padding:48px 0 64px;color:var(--muted);font-size:13px}
+@media (max-width:720px){.stats{grid-template-columns:1fr 1fr}td.f{width:auto}.ba{grid-template-columns:1fr}.ba .arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span class="kick" style="color:#fff">CU Lucknow · CMS</span>
+<nav><a href="../">All guides</a><a href="#heads-up">Heads-up</a><a href="#programmes">Programmes</a><a href="#lp">Landing pages</a><a href="#admissions">Admissions</a><a href="#site">Header &amp; footer</a><a href="#home">Home &amp; pages</a><a href="#text">Text</a><a href="#limits">Not covered</a></nav></div></div>
+<div class="wrap">
+<div class="hero">
+  <div class="kick">17 November 2026 · web error doc fixes</div>
+  <h1><i>Changelog</i></h1>
+  <p class="lede"><b>CMS and website changes for the "web error" list.</b> Every item below is live in the CMS and on the website.</p>
+  <div class="stats">
+    <div><div class="num">13</div>items fixed</div>
+    <div><div class="num">19</div>new CMS fields</div>
+    <div><div class="num">5</div>new hide switches</div>
+    <div><div class="num">0</div>fields removed</div>
+  </div>
+  <div class="legend"><span><span class="chip c-new">NEW</span>new field or switch</span><span><span class="chip c-chg">CHANGED</span>works differently now</span><span><span class="chip c-fix">FIX</span>bug fixed</span></div>
+</div>
+
+<section id="heads-up">
+  <div class="kick">Read first</div>
+  <h2>What looks different now</h2>
+  <p class="sub">These changes do what the list asked, but they also change what some live pages show until the content is filled in.</p>
+  <div class="warn"><b>Programme names.</b> Every page now shows <code>Data · Program → title</code> exactly as typed. On 41 programmes the big heading changes, for example <i>Master of Business Administration</i> → <i>MBA</i>. <a href="#names">See the full list</a> and fix the titles you want different.</div>
+  <div class="warn"><b>About fact tiles.</b> Empty now means empty. Only 1 of 83 programmes has <code>About · Fact tiles</code> filled, so the other 82 show no tiles until they are filled.</div>
+  <div class="warn"><b>CU logo on programmes.</b> The default CU logo is no longer added to programmes. A programme shows a logo only if one is uploaded on that programme. All collaboration programmes already have their own.</div>
+  <div class="warn"><b>Student Testimonials page.</b> <code>/about/testimonials</code> now reads <code>Home · Testimonials</code> (Alumni and Placement groups) instead of the placement library. Those photos are landscape, so you may want to upload portrait ones.</div>
+  <div class="warn"><b>Landing pages on phones.</b> The 12 landing pages that have a <i>Photograph for phones</i> now show it on phones instead of the desktop photo.</div>
+</section>
+
+<section id="programmes">
+  <div class="kick">Data · Program</div>
+  <h2>Programmes</h2>
+  <div class="ill">
+    <div><h3>One name everywhere</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>program_name + title + partner + " – " split</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span><b>title</b>, as typed</div></div></div>
+    <div><h3>No logo = no logo</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>empty → CU logo / favicon / text</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>empty → nothing shown</div></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>title</b><span class="path">Data · Program</span></td><td>The one display name: hero heading, cards, "Why choose", recruiters and career lines, related programmes. The old hero name field is now labelled <i>Official long name (not shown on the site)</i>.</td><td class="e">Required.</td></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>Logo</b><span class="path">Data · Program → logo</span></td><td>Program Defaults' default logo is no longer copied onto every programme, and the site has no fallback logo any more.</td><td class="e">No logo.</td></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>About · Fact tiles</b></td><td>The site no longer builds tiles from Discipline, Partner, Duration and Level.</td><td class="e">No tiles.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>hide_why_duration</b></td><td>Hides only the "Programme Duration" box on the Why Choose cards.</td><td class="e">Box shows.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>why_duration_text</b></td><td>Custom text for that box, for example <i>4 Years (8 Semesters)</i>.</td><td class="e">The programme's duration.</td></tr>
+  </table></div>
+</section>
+
+<section id="lp">
+  <div class="kick">Page · Landing Page</div>
+  <h2>Landing pages</h2>
+  <div class="ill">
+    <div><h3>Banner frames, each at its own size</h3>
+      <div class="frames"><div class="d on">Desktop</div><div class="t on">Tab</div><div class="m on">Phone</div></div>
+      <p class="path">Any combination works. A missing frame uses the nearest one that is set.</p></div>
+    <div><h3>Empty heading stays empty</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>no title → Meta Title shown on the image</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>no title → clean image</div></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>Hero → bannerDesktop / bannerTablet / bannerMobile</b></td><td>The tablet and phone banners are now used. Before, the banner was used only when all three frames were set.</td><td class="e">The nearest frame that is set.</td></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>Hero → image_mobile</b></td><td>The photograph for phones is now shown on phones (below 768px).</td><td class="e">The desktop photo.</td></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>Hero → title</b></td><td>No visible heading when empty. The Meta Title is no longer drawn on the image.</td><td class="e">No heading.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Section → hide</b></td><td>Each landing page section has a <i>hide</i> switch. Hidden sections keep their content.</td><td class="e">Section shows.</td></tr>
+  </table></div>
+</section>
+
+<section id="admissions">
+  <div class="kick">Admissions</div>
+  <h2>Admissions pages</h2>
+  <div class="ill">
+    <div><h3>CUCET phases, controlled from the CMS</h3>
+      <div class="flow"><span class="n">Phase 1 · <b>show</b> · dates · Open</span><span class="n" style="opacity:.5">Phase 2 · hidden</span></div>
+      <p class="path">Page · Admissions → Scholarship phases</p></div>
+    <div><h3>Page photos</h3>
+      <div class="flow"><span class="n">Page's own image</span><span class="a">→ else</span><span class="n">shared plate</span><span class="a">→ else</span><span class="n">text only</span></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Scholarship phases → show_on_page</b><span class="path">Page · Admissions</span></td><td>Shows or hides each CUCET phase table on <code>/admissions/scholarships</code>.</td><td class="e">Shown.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Scholarship phases → period</b></td><td>The dates under the phase title.</td><td class="e">Today's built-in dates.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Scholarship phases → is_open</b></td><td>The Open / Closed badge.</td><td class="e">Today's built-in status.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Sections → hide</b><span class="path">Page · Admissions</span></td><td>Hides a band without deleting it, for example <code>scholarships/slabs</code> (CUCET Scholarship Slabs).</td><td class="e">Band shows.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>eligibility_image · contact_image</b><span class="path">Page · Education Loan</span></td><td>Photo beside the Eligibility list and beside the Loan Assistance Cell.</td><td class="e">Shared Admissions plate.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>rooms_image</b><span class="path">Page · Hostel Fees</span></td><td>Wide photo above the room cards.</td><td class="e">Shared <code>rate-card</code> plate.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>about_image · contact_image</b><span class="path">Page · Advanced Credit</span></td><td>Photo beside About and Objectives, and beside the contact card.</td><td class="e">Shared plate, or the page's hero image.</td></tr>
+  </table></div>
+</section>
+
+<section id="site">
+  <div class="kick">Site · Nav · Site · Footer</div>
+  <h2>Header &amp; footer</h2>
+  <div class="ill">
+    <div><h3>Links that follow a renamed page</h3>
+      <div class="flow"><span class="n">Nav / footer link</span><span class="a">→ route</span><span class="n">Site · Route</span><span class="a">→</span><span class="n">current path</span></div>
+      <p class="path">Rename the path once and every linked menu item updates.</p></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>route</b><span class="path">Nav quick, primary, secondary and dropdown links · footer column and legal links</span></td><td>Pick a Site · Route and the link uses that route's current path. <code>href</code> is now optional on these links.</td><td class="e">The typed <code>href</code>.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>brand_logo</b><span class="path">Site · Footer</span></td><td>Logo in the footer (full and landing-page footers).</td><td class="e">The site logo.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Social · Accounts → icon</b><span class="path">Site · Footer</span></td><td>Your own icon for each social account.</td><td class="e">The platform's standard icon.</td></tr>
+  </table></div>
+</section>
+
+<section id="home">
+  <div class="kick">Home · Pages</div>
+  <h2>Home &amp; other pages</h2>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>ecosystem_eyebrow</b><span class="path">Home · Innovation &amp; Startups</span></td><td>The small highlighted heading.</td><td class="e">Today's label.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>ecosystem_cta_label · ecosystem_cta_link</b></td><td>The button's text and where it goes.</td><td class="e">Opens the registration form.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>hide_articles</b><span class="path">Home · News</span></td><td>Hides the "Latest Blogs and Articles" rail. <code>articles</code> is no longer required.</td><td class="e">Rail shows when it has articles.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>hide_event_calendar</b><span class="path">Page · Leaf (Student Clubs)</span></td><td>Hides the event calendar.</td><td class="e">Calendar shows.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Student Testimonials</b><span class="path">/about/testimonials</span></td><td>Reads Home · Testimonials quotes (Alumni and Placement groups, in your order) instead of the placement library. Quotes without a photo are skipped.</td><td class="e">—</td></tr>
+  </table></div>
+</section>
+
+<section id="text">
+  <div class="kick">All pages</div>
+  <h2>Bold and links in text</h2>
+  <div class="ill"><div><div class="ba">
+    <div class="box old"><span class="tag">Before</span>Admissions are **open** now — [apply](/admissions)</div><div class="arrow">→</div>
+    <div class="box new"><span class="tag">After</span>Admissions are <b>open</b> now — <a href="#text">apply</a></div></div></div></div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>Where</th></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b><code>**bold**</code> and <code>[label](link)</code></b></td><td>News and blog bodies, FAQ answers, card excerpts, content blocks (research centres, careers, our identity and similar pages) and feature cards. Only safe links are allowed: site paths, http(s), mail and phone.</td></tr>
+  </table></div>
+</section>
+
+<section id="names">
+  <div class="kick">Reference</div>
+  <h2>Programme headings that changed</h2>
+  <p class="sub">The left column is the old hero heading, the right column is the <code>title</code> now shown. Edit <code>title</code> to the name you want.</p>
+  <details><summary>41 programmes</summary><div class="tw" style="border:0"><table>
+    <tr><th>Code</th><th>Before</th><th>Now (title)</th></tr>
+    <tr><td><code>LMB301</code></td><td class="e">Master of Business Administration</td><td><b>MBA</b></td></tr>
+<tr><td><code>LMB302</code></td><td class="e">MBA (Applied Finance)</td><td><b>MBA (Applied Finance) with PwC</b></td></tr>
+<tr><td><code>LMB303</code></td><td class="e">MBA (FinTech)</td><td><b>MBA (FinTech) with NAL Academy</b></td></tr>
+<tr><td><code>LMB307</code></td><td class="e">MBA (Data Science and Artificial Intelligence)</td><td><b>MBA (Data Science and Artificial Intelligence) with SAS</b></td></tr>
+<tr><td><code>LMB308</code></td><td class="e">MBA (Business Analytics)</td><td><b>MBA (Business Analytics) with IBM</b></td></tr>
+<tr><td><code>LMC301</code></td><td class="e">Master of Computer Applications</td><td><b>MCA</b></td></tr>
+<tr><td><code>LMC302</code></td><td class="e">MCA (Artificial Intelligence and Machine Learning)</td><td><b>MCA (AI &amp; ML) with SAS</b></td></tr>
+<tr><td><code>LCS301</code></td><td class="e">M.Tech (CSE - Artificial Intelligence &amp; Machine Learning)</td><td><b>M.Tech (CSE -AI &amp; ML) with SAS</b></td></tr>
+<tr><td><code>LMB309</code></td><td class="e">MBA (Global Business Management)</td><td><b>MBA (Global Business Management) with Grant Thornton</b></td></tr>
+<tr><td><code>LBB701</code></td><td class="e">Bachelor of Business Administration (Hons.)</td><td><b>BBA (Hons.)</b></td></tr>
+<tr><td><code>LBB702</code></td><td class="e">BBA (Business Analytics) (Hons.)</td><td><b>BBA (Business Analytics )(Hons.) - Deloitte</b></td></tr>
+<tr><td><code>LBB705</code></td><td class="e">BBA (FinTech) (Hons.) + ACCA</td><td><b>BBA (FinTech) (Hons.) + ACCA with Grant Thornton</b></td></tr>
+<tr><td><code>LCO702</code></td><td class="e">B.Com (Hons.) + ACCA (International Accounting and Finance)</td><td><b>B.Com (Hons.) + ACCA with Grant Thornton</b></td></tr>
+<tr><td><code>LBC701</code></td><td class="e">BCA (Data Science)</td><td><b>BCA (Data Science) with SAS</b></td></tr>
+<tr><td><code>LBC702</code></td><td class="e">Bachelor of Computer Applications (Hons.)</td><td><b>BCA (Hons.)</b></td></tr>
+<tr><td><code>LCS201</code></td><td class="e">B.Tech (Computer Science and Engineering)</td><td><b>B.Tech (CSE)</b></td></tr>
+<tr><td><code>LCS202</code></td><td class="e">B.Tech (CSE - Artificial Intelligence &amp; Machine Learning)</td><td><b>B.Tech (CSE-AI &amp; ML) with Microsoft</b></td></tr>
+<tr><td><code>LCS203</code></td><td class="e">B.Tech (CSE - Data Science)</td><td><b>B.Tech (CSE - Data Science) with Google</b></td></tr>
+<tr><td><code>LCS204</code></td><td class="e">B.Tech (CSE - Cyber Security)</td><td><b>B.Tech (CSE - Cyber Security) with Quick Heal</b></td></tr>
+<tr><td><code>LCS205</code></td><td class="e">B.Tech (CSE - Cloud Computing)</td><td><b>B.Tech (CSE - Cloud Computing) with Google</b></td></tr>
+<tr><td><code>LLA201</code></td><td class="e">Bachelor of Laws (LL.B.)</td><td><b>LL.B.</b></td></tr>
+<tr><td><code>LLA501</code></td><td class="e">B.A. LL.B. (Hons.) Integrated</td><td><b>B.A. LL.B. (Hons.) Integrated Program</b></td></tr>
+<tr><td><code>LBA703</code></td><td class="e">B.A. (Journalism and Mass Communication) (Hons.)</td><td><b>BA (Journalism and Mass Communication) (Hons.)</b></td></tr>
+<tr><td><code>LPH201</code></td><td class="e">Bachelor of Pharmacy</td><td><b>B.Pharm</b></td></tr>
+<tr><td><code>LBC703</code></td><td class="e">BCA (Hons.) Artificial Intelligence &amp; Machine Learning</td><td><b>BCA (Hons.) AI &amp; ML</b></td></tr>
+<tr><td><code>LBT202</code></td><td class="e">B.Tech. Biotechnology (Lateral Entry)</td><td><b>B.Tech Lateral Entry (Biotechnology)</b></td></tr>
+<tr><td><code>LCE202</code></td><td class="e">B.Tech. Civil Engineering (Lateral Entry)</td><td><b>B.Tech Lateral Entry (Civil Engineering)</b></td></tr>
+<tr><td><code>LCS206</code></td><td class="e">B.Tech. Computer Science &amp; Engineering (Lateral Entry)</td><td><b>B.Tech Lateral Entry (Computer Science &amp; Engineering)</b></td></tr>
+<tr><td><code>LCS207</code></td><td class="e">B.Tech. CSE- AI &amp; ML (Lateral Entry) with Microsoft - a Global Tech Giant</td><td><b>B.Tech CSE Lateral Entry (AI &amp; ML)</b></td></tr>
+<tr><td><code>LCS208</code></td><td class="e">B.Tech. CSE - Data Science (Lateral Entry) Program with Google</td><td><b>B.Tech CSE Lateral Entry (Data Science)</b></td></tr>
+<tr><td><code>LCS209</code></td><td class="e">B.Tech. CSE - Cyber Security (Lateral Entry) With Quick Heal</td><td><b>B.Tech CSE Lateral Entry (Cyber Security)</b></td></tr>
+<tr><td><code>LCS210</code></td><td class="e">B.Tech. CSE - Cloud Computing (Lateral Entry) Programme With Google</td><td><b>B.Tech CSE Lateral Entry (Cloud Computing)</b></td></tr>
+<tr><td><code>LCS211</code></td><td class="e">B.Tech CSE (Internet of Things and Artificial Intelligence)</td><td><b>B.Tech CSE (IoT &amp; AI)</b></td></tr>
+<tr><td><code>LEC202</code></td><td class="e">B.Tech. Electronics and Communication Engineering (Lateral Entry) Program</td><td><b>B.Tech Lateral Entry (Electronics &amp; Communication Engineering)</b></td></tr>
+<tr><td><code>LEE202</code></td><td class="e">B.Tech. Electrical Engineering (Lateral Entry)</td><td><b>B.Tech Lateral Entry (Electrical Engineering)</b></td></tr>
+<tr><td><code>LIT202</code></td><td class="e">B.Tech. Information Technology (Lateral Entry) Program</td><td><b>B.Tech Lateral Entry (Information Technology)</b></td></tr>
+<tr><td><code>LME202</code></td><td class="e">B.Tech. Mechanical Engineering (Lateral Entry)</td><td><b>B.Tech Lateral Entry (Mechanical Technology)</b></td></tr>
+<tr><td><code>LBS701</code></td><td class="e">B.Sc (Hons)  (Animation, VFX &amp; Gaming)</td><td><b>B.Sc (Hons) (Animation, VFX &amp; Gaming)</b></td></tr>
+<tr><td><code>LAR201</code></td><td class="e">Bachelor of Architecture</td><td><b>B.Arch</b></td></tr>
+<tr><td><code>LAE202</code></td><td class="e">B.Tech - Aerospace Lateral Program</td><td><b>B.Tech Lateral Entry (Aerospace Engineering)</b></td></tr>
+<tr><td><code>LMS306</code></td><td class="e">M.Sc. (Forensic Sciences)</td><td><b>M.Sc. Forensic Science</b></td></tr>
+  </table></div></details>
+</section>
+
+<section id="limits">
+  <div class="kick">Not covered</div>
+  <h2>What this release does not do</h2>
+  <div class="tw"><table>
+    <tr><th>Item</th><th>Why</th></tr>
+    <tr><td class="f"><b>Images between paragraphs on other pages</b></td><td>News and blog bodies already take images. Other text fields are plain text, so adding images there means a new content type plus a data migration. That is a separate piece of work.</td></tr>
+    <tr><td class="f"><b>Links inside page code</b></td><td>Header and footer links can follow a renamed route. Links written into individual pages and CTA bands still use fixed paths.</td></tr>
+    <tr><td class="f"><b>"Internal Server Error" on save</b></td><td>No custom code runs when an entry is saved, apart from the landing-page rule, which shows a clear message. These errors come from the server, not the content model.</td></tr>
+  </table></div>
+</section>
+</div>
+<footer><div class="wrap">CU Lucknow CMS · 17 November 2026 · <a href="../">All guides</a></div></footer>
+</body></html>
