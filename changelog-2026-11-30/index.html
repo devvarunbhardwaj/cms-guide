@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog 30 Nov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D7101A;--ink:#111;--grey:#f3f3f3;--text:#222;--muted:#6b6b6b;--line:#e6e6e6;--bg:#fff;
+  --c-new:#047857;--c-chg:#0369a1;--c-fix:#b45309}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--grey);padding:1px 5px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+.bar .wrap{display:flex;gap:16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;flex:1}
+.bar a{color:#fff;text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8}
+.bar a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:6px}
+.hero{padding:40px 0 16px}
+h1{font:600 clamp(28px,4vw,40px)/1.15 Inter,system-ui,sans-serif;margin:12px 0 14px;max-width:900px}
+h1 i{font:italic 400 1em/1 'Playfair Display',Georgia,serif;color:var(--red)}
+.lede{max-width:720px;color:var(--muted);font-size:17px;margin:0}
+section{padding:40px 0 8px}
+h2{font:600 clamp(22px,3vw,28px)/1.2 Inter,system-ui,sans-serif;margin:8px 0 6px}
+h3{font:600 16px/1.3 Inter,sans-serif;margin:0 0 10px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.stats div{background:var(--grey);padding:18px}
+.stats .num{font:600 30px/1 Inter,sans-serif;margin-bottom:6px}
+.tw{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#fafafa}
+tr:last-child td{border-bottom:0}
+td.f{width:28%}
+td.e{color:var(--muted)}
+.chip{display:inline-block;padding:1px 7px;font-size:11px;font-weight:600;color:#fff;letter-spacing:.04em;margin-right:6px;vertical-align:1px}
+.c-new{background:var(--c-new)}.c-chg{background:var(--c-chg)}.c-fix{background:var(--c-fix)}
+.path{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:16px 0 0}
+.ill{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 18px}
+.ill>div{background:#fff;padding:18px}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ba .arrow{color:var(--red);font-weight:700;font-size:20px}
+.box{border:1px solid var(--line);background:var(--grey);padding:10px;font-size:13px;min-height:54px}
+.box.old{opacity:.65;text-decoration:line-through;text-decoration-color:var(--red)}
+.box.new{background:#fff;border-color:var(--ink)}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+.frames{display:flex;gap:10px;align-items:flex-end}
+.frames div{border:2px solid var(--ink);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--muted)}
+.frames .d{width:120px;height:70px}.frames .t{width:70px;height:90px}.frames .m{width:40px;height:72px}
+.frames .on{border-color:var(--red);color:var(--red)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.flow span.n{border:1px solid var(--ink);padding:6px 10px;background:#fff}
+.flow span.a{color:var(--red);font-weight:700}
+.warn{border-left:4px solid var(--red);background:var(--grey);padding:14px 18px;margin:0 0 12px}
+.warn b{color:var(--ink)}
+details{border:1px solid var(--line);margin-top:12px}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;background:#fafafa}
+footer{padding:48px 0 64px;color:var(--muted);font-size:13px}
+@media (max-width:720px){.stats{grid-template-columns:1fr 1fr}td.f{width:auto}.ba{grid-template-columns:1fr}.ba .arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+<body>
+<div class="bar"><div class="wrap"><span class="kick" style="color:#fff">CU Lucknow · CMS</span>
+<nav><a href="../">All guides</a><a href="#heads-up">Heads-up</a><a href="#phd">Ph.D.</a><a href="#legal">Legal pages</a><a href="#programmes">Programmes</a><a href="#lp">Landing pages</a><a href="#schools">Schools</a><a href="#data">Data only</a></nav></div></div>
+<div class="wrap">
+<div class="hero">
+  <div class="kick">30 November 2026 · Issue Log B00</div>
+  <h1><i>Changelog</i></h1>
+  <p class="lede"><b>CMS and website changes for Issue Log B00 and the Ph.D. pages.</b> The new fields are live in the CMS. The website changes go live with the next website deploy.</p>
+  <div class="stats">
+    <div><div class="num">2</div>new content types</div>
+    <div><div class="num">15</div>new fields</div>
+    <div><div class="num">11</div>items need data only</div>
+    <div><div class="num">0</div>fields removed</div>
+  </div>
+  <div class="legend"><span><span class="chip c-new">NEW</span>new field or type</span><span><span class="chip c-chg">CHANGED</span>works differently now</span><span><span class="chip c-fix">FIX</span>bug fixed</span></div>
+</div>
+
+<section id="heads-up">
+  <div class="kick">Read first</div>
+  <h2>Before you enter content</h2>
+  <div class="warn"><b>Ph.D. programmes: all or nothing.</b> While <code>Data · Ph.D. Programme</code> is empty, the site shows its built-in 21 Ph.D. pages. Once one row is published, the site shows only the CMS rows. Enter all 21 before publishing to the website.</div>
+  <div class="warn"><b>Ph.D. pictures.</b> A programme with no <i>card_image</i> or <i>hero_image</i> shows an empty picture box. Upload both.</div>
+  <div class="warn"><b>Electronics and Communication.</b> Fill <i>admission_card_name</i> on this programme, or its Admission card loses its link.</div>
+  <div class="warn"><b>Ph.D. advert.</b> The quote photo, card icons, slider and linked dates work on <code>/lp/phd</code> only after that page is created in <code>Page · Landing Page (ads)</code>. Until then the built-in advert stays.</div>
+  <div class="warn"><b>Card icons.</b> Cards are dark. Use a light icon on a transparent background (PNG or SVG).</div>
+</section>
+
+<section id="phd">
+  <div class="kick">Data · Ph.D. Programme · Page · Ph.D. Admission</div>
+  <h2>Ph.D. pages</h2>
+  <div class="ill">
+    <div><h3>One programme, one row</h3>
+      <div class="flow"><span class="n">Data · Ph.D. Programme</span><span class="a">→</span><span class="n">/programs/&lt;school&gt;/&lt;slug&gt;</span></div>
+      <p class="path">Shared text (why a Ph.D., links, dates, steps) stays on Page · Ph.D. Admission.</p></div>
+    <div><h3>Dates in one place</h3>
+      <div class="flow"><span class="n">Ph.D. Admission → dates</span><span class="a">→</span><span class="n">Ph.D. pages</span><span class="a">+</span><span class="n">advert table</span></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Data · Ph.D. Programme</b><span class="path">school · name · slug · program_code required</span></td><td>One Ph.D. page: intro, research areas, eligibility, fees (Indian, SAARC, international), card and hero pictures, order.</td><td class="e">Built-in Ph.D. pages.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>eligibility</b><span class="path">Data · Ph.D. Programme</span></td><td>This programme's own eligibility paragraph.</td><td class="e">The shared paragraph.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>fee_indian · fee_saarc · fee_international</b></td><td>Fee per semester. International is in US dollars.</td><td class="e">No fee table.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>why_intro · why_highlights · why_points</b><span class="path">Page · Ph.D. Admission</span></td><td>"Why pursue a Ph.D." on every Ph.D. page. Each part falls back on its own.</td><td class="e">Built-in text.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>links</b><span class="path">Page · Ph.D. Admission</span></td><td>Important Links: label plus an uploaded file or a web address. The file wins if both are set.</td><td class="e">Built-in links.</td></tr>
+  </table></div>
+  <p class="path">Ready to import: <code>docs/cms/phd-programmes-import.json</code> (21 programmes, no pictures).</p>
+</section>
+
+<section id="legal">
+  <div class="kick">Page · Legal</div>
+  <h2>Disclaimer, Privacy Policy, Terms of Use</h2>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Page · Legal</b><span class="path">page · title · updated_on · body · seo_title · seo_description</span></td><td>One entry per page. <i>body</i> is a rich-text box (headings, bold, links, lists, tables). <i>updated_on</i> prints as "Last updated".</td><td class="e">No entry: today's page stays.</td></tr>
+  </table></div>
+</section>
+
+<section id="programmes">
+  <div class="kick">Data · Program · Data · Curriculum · Data · Admission Pathway</div>
+  <h2>Programmes and curriculum</h2>
+  <div class="ill">
+    <div><h3>Two course lists in one semester</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>Semester 7</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>Semester 7 (Honors) · Semester 7 (Research)</div></div>
+      <p class="path">Add the semester twice with the same number and a different name.</p></div>
+    <div><h3>Lateral entry</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>empty 1st and 2nd year tabs</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>only years that have semesters</div></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Semester → name</b><span class="path">Data · Curriculum</span></td><td>Shown after the number: "Semester 7 (Honors)".</td><td class="e">"Semester 7".</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Semester → note</b></td><td>Rich text under that semester's table: a note, a list, a small table.</td><td class="e">Nothing.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>electives · electives_title</b><span class="path">Data · Curriculum</span></td><td>Rich-text Electives tab after the year tabs.</td><td class="e">No tab. Title: "Electives".</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Curriculum · Hide section</b><span class="path">Data · Program → hide_curriculum</span></td><td>Hides the whole Curriculum section (course structure, PEOs, POs, PSOs).</td><td class="e">Section shows.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Intro · Video · Video still</b><span class="path">Data · Admission Pathway → video, video_poster</span></td><td>YouTube video beside the intro on pages like After 12th.</td><td class="e">Campus film from Page · Infrastructure.</td></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>Year tabs</b></td><td>Lateral-entry programmes no longer show empty year tabs.</td><td class="e">—</td></tr>
+  </table></div>
+</section>
+
+<section id="lp">
+  <div class="kick">Page · Landing Page (ads)</div>
+  <h2>Landing pages</h2>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Quotes → photo</b></td><td>Round portrait above the quote. Square, at least 400 × 400 px.</td><td class="e">Initials.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Cards → icon</b></td><td>Small icon on the card. If every card has an icon and none has a photograph, the section becomes an icon slider.</td><td class="e">Number "01", "02"…</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Cards → layout</b></td><td><i>slider</i>: photo cards in one row with arrows and swipe.</td><td class="e">Grid.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Table → source</b></td><td><i>phdAdmission</i>: rows come from Page · Ph.D. Admission → dates. Use a two-column table and keep one typed row.</td><td class="e">Rows typed here.</td></tr>
+  </table></div>
+</section>
+
+<section id="schools">
+  <div class="kick">Data · School</div>
+  <h2>School pages</h2>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Address</b></td><td><code>/programs/school-of-commerce</code> → <code>/school-of-commerce</code>. The old address redirects once the CloudFront function is published on AWS.</td></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>hero_image_mobile</b></td><td>The school's phone photo is now shown on phones.</td></tr>
+  </table></div>
+</section>
+
+<section id="data">
+  <div class="kick">No code needed</div>
+  <h2>Items that need data only</h2>
+  <p class="sub">The field already exists. Fill it, then Publish and Publish to website.</p>
+  <div class="tw"><table>
+    <tr><th>Log #</th><th>Asked for</th><th>Where</th></tr>
+    <tr><td><b>9</b></td><td>Change school order and name</td><td>Data · School → name, order</td></tr>
+    <tr><td><b>10, 11</b></td><td>Menu preview text and picture</td><td>Data · Program, the programme's own fields. Live showed old data; publishing to the website updates it.</td></tr>
+    <tr><td><b>12</b></td><td>Phase-wise scholarship slabs</td><td>Page · Admissions → Scholarship phases → period, is_open, show_on_page</td></tr>
+    <tr><td><b>16</b></td><td>Hide the Student Clubs calendar</td><td>Page · Leaf (Student Clubs) → hide_event_calendar</td></tr>
+    <tr><td><b>18</b></td><td>Testimonials page shows placement data</td><td>Already reads Home · Testimonials. The screenshot was the old preview.</td></tr>
+    <tr><td><b>19</b></td><td>Mobile menu sorting</td><td>Data · Program → Card · Sort order</td></tr>
+    <tr><td><b>22</b></td><td>CU Edge video link not updating</td><td>Page · About → sections → CU Edge → links</td></tr>
+    <tr><td><b>23</b></td><td>AI-Fuelled Research objectives</td><td>Page · Research, not Page · AI Features</td></tr>
+    <tr><td><b>24, 25, 26</b></td><td>Images on Education Loan, Hostel Fees, Advanced Credit</td><td>eligibility_image, contact_image · rooms_image · about_image, contact_image</td></tr>
+  </table></div>
+</section>
+</div>
+<footer><div class="wrap">CU Lucknow CMS · 30 November 2026 · <a href="../">All guides</a></div></footer>
+</body></html>
