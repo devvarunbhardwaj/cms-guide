@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog 7 Dec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D7101A;--ink:#111;--grey:#f3f3f3;--text:#222;--muted:#6b6b6b;--line:#e6e6e6;--bg:#fff;
+  --c-new:#047857;--c-chg:#0369a1;--c-fix:#b45309}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--grey);padding:1px 5px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+.bar .wrap{display:flex;gap:16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;flex:1}
+.bar a{color:#fff;text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8}
+.bar a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:6px}
+.hero{padding:40px 0 16px}
+h1{font:600 clamp(28px,4vw,40px)/1.15 Inter,system-ui,sans-serif;margin:12px 0 14px;max-width:900px}
+h1 i{font:italic 400 1em/1 'Playfair Display',Georgia,serif;color:var(--red)}
+.lede{max-width:720px;color:var(--muted);font-size:17px;margin:0}
+section{padding:40px 0 8px}
+h2{font:600 clamp(22px,3vw,28px)/1.2 Inter,system-ui,sans-serif;margin:8px 0 6px}
+h3{font:600 16px/1.3 Inter,sans-serif;margin:0 0 10px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.stats div{background:var(--grey);padding:18px}
+.stats .num{font:600 30px/1 Inter,sans-serif;margin-bottom:6px}
+.tw{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#fafafa}
+tr:last-child td{border-bottom:0}
+td.f{width:28%}
+td.e{color:var(--muted)}
+.chip{display:inline-block;padding:1px 7px;font-size:11px;font-weight:600;color:#fff;letter-spacing:.04em;margin-right:6px;vertical-align:1px}
+.c-new{background:var(--c-new)}.c-chg{background:var(--c-chg)}.c-fix{background:var(--c-fix)}
+.path{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:16px 0 0}
+.ill{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 18px}
+.ill>div{background:#fff;padding:18px}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ba .arrow{color:var(--red);font-weight:700;font-size:20px}
+.box{border:1px solid var(--line);background:var(--grey);padding:10px;font-size:13px;min-height:54px}
+.box.old{opacity:.65;text-decoration:line-through;text-decoration-color:var(--red)}
+.box.new{background:#fff;border-color:var(--ink)}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+.frames{display:flex;gap:10px;align-items:flex-end}
+.frames div{border:2px solid var(--ink);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--muted)}
+.frames .d{width:120px;height:70px}.frames .t{width:70px;height:90px}.frames .m{width:40px;height:72px}
+.frames .on{border-color:var(--red);color:var(--red)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.flow span.n{border:1px solid var(--ink);padding:6px 10px;background:#fff}
+.flow span.a{color:var(--red);font-weight:700}
+.warn{border-left:4px solid var(--red);background:var(--grey);padding:14px 18px;margin:0 0 12px}
+.warn b{color:var(--ink)}
+details{border:1px solid var(--line);margin-top:12px}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;background:#fafafa}
+footer{padding:48px 0 64px;color:var(--muted);font-size:13px}
+@media (max-width:720px){.stats{grid-template-columns:1fr 1fr}td.f{width:auto}.ba{grid-template-columns:1fr}.ba .arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+</style>
+<body>
+<div class="bar"><div class="wrap"><span class="kick" style="color:#fff">CU Lucknow · CMS</span>
+<nav><a href="../">All guides</a><a href="#heads-up">Heads-up</a><a href="#programmes">Programmes</a><a href="#images">Images</a><a href="#pages">Pages</a><a href="#fields">Fields &amp; SEO</a><a href="#search">Search</a><a href="#data">Data to enter</a></nav></div></div>
+<div class="wrap">
+<div class="hero">
+  <div class="kick">7 December 2026 · B01 · CMS requests</div>
+  <h1><i>Changelog</i></h1>
+  <p class="lede"><b>CMS and website changes for the B01 CMS requests and corrections.</b> The new fields are live in the CMS. The website changes go live with the next website deploy.</p>
+  <div class="stats">
+    <div><div class="num">1</div>new page</div>
+    <div><div class="num">17</div>new fields</div>
+    <div><div class="num">7</div>items need data</div>
+    <div><div class="num">0</div>fields removed</div>
+  </div>
+  <div class="legend"><span><span class="chip c-new">NEW</span>new field or page</span><span><span class="chip c-chg">CHANGED</span>works differently now</span><span><span class="chip c-fix">FIX</span>bug fixed</span></div>
+</div>
+
+<section id="heads-up">
+  <div class="kick">Read first</div>
+  <h2>Before you enter content</h2>
+  <div class="warn"><b>Mentoring route first.</b> Create the Site · Route entry for <code>/about/student-services/mentoring</code> (see <a href="#data">Data to enter</a>) before the next Publish to website. Without it the page still opens, but has no SEO title and is left out of the sitemap.</div>
+  <div class="warn"><b>Ph.D. programmes: all or nothing.</b> The 21 programmes are added as drafts. Once one is published, the site shows only the published rows, so publish all 21 together.</div>
+  <div class="warn"><b>Everything new is optional.</b> No existing entry needs editing to publish. Every new field has an "if left empty" behaviour, listed below.</div>
+</section>
+
+<section id="programmes">
+  <div class="kick">Site · Nav · Data · Program · Data · School</div>
+  <h2>Programmes</h2>
+  <div class="ill">
+    <div><h3>Menu order in one place</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>Data · Program → Sort order, one programme at a time</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>Site · Nav → Programme order, one list, drag to reorder</div></div></div>
+    <div><h3>Hero heading</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>MBA (Applied Finance) with PwC<br>In collaboration with PwC</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>MBA (Applied Finance)<br>In collaboration with PwC</div></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Programme order</b><span class="path">Site · Nav → programme_order · CU-0019</span></td><td>Pick programmes and drag them into order. Sets the order in every programme menu, desktop and mobile. Sort order on each programme no longer affects the menus.</td><td class="e">Today's order. Programmes not in the list follow after it.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Hero · Heading (official name)</b><span class="path">Data · Program → program_name</span></td><td>Now the heading of the programme page hero. The programme title stays in menus, cards, breadcrumbs and the browser tab.</td><td class="e">The programme title.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Partner logo for dark backgrounds</b><span class="path">Data · Program → logo_on_dark</span></td><td>A white or light version of the partner logo, used on the dark home page programmes slider.</td><td class="e">The normal logo.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>FAQ · Questions</b><span class="path">Data · Program → faqs · Data · School → faqs</span></td><td>This page's own FAQs: question and answer.</td><td class="e">The site FAQ, as before.</td></tr>
+  </table></div>
+</section>
+
+<section id="images">
+  <div class="kick">Hero images · Page · About</div>
+  <h2>Images</h2>
+  <div class="ill">
+    <div><h3>One hero, three screens</h3>
+      <div class="frames"><div class="d">desktop<br>1920×1080</div><div class="t on">tablet<br>1536×2048</div><div class="m">phone</div></div>
+      <p class="path">Tablet is 768–1023 px wide. Keep the lower third plain: the title sits there.</p></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Hero image for tablets</b><span class="path">hero_image_tablet on Data · Program, Data · School, Site · Route, Blog Post, News Post · events_hero_image_tablet on Page · Campus Life</span></td><td>Portrait hero shown on tablets. Recommended 1536 × 2048 px.</td><td class="e">The desktop hero.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Hero image help text</b></td><td>Every hero image field now states its recommended size: 1920 × 1080 px desktop, 1080 × 1920 px phone, JPG or WebP.</td><td class="e">—</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Hub · Campus image position</b><span class="path">Page · About → overview_campus_image_position</span></td><td>Left, centre or right: which part of the campus photo to keep when it is cropped. Set Left so the university name on the building is not cut.</td><td class="e">Centre.</td></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>School hero on phones</b><span class="path">CU-0030</span></td><td>No more mirrored strip at the bottom of the photo. Also fixed on programme and other page heroes.</td><td class="e">—</td></tr>
+  </table></div>
+</section>
+
+<section id="pages">
+  <div class="kick">Page · Hostel Fees · Student Services</div>
+  <h2>Pages</h2>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Hostel Fees layout</b><span class="path">/admissions/hostel-fees</span></td><td>Approved design: room photo on the left with the room name on it, rates on the right (Indian students, SAARC, Non-SAARC).</td><td class="e">—</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Room → image</b><span class="path">Page · Hostel Fees → rooms</span></td><td>A photo for that room type.</td><td class="e">Another row of the same room, else the shared rooms photo.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Mentoring page</b><span class="path">/about/student-services/mentoring</span></td><td>The Mentoring card on Student Services now opens its own page. Content comes from a Page · Leaf entry for this address, like Banking or Food Courts.</td><td class="e">The Mentoring card's text and photo.</td></tr>
+  </table></div>
+</section>
+
+<section id="fields">
+  <div class="kick">Curriculum · Ph.D. Admission · News Post · Site · Route · Testimonials</div>
+  <h2>Fields and SEO</h2>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Objective → heading</b><span class="path">Data · Curriculum → objectives</span></td><td>Short bold heading above a PEO / PO / PSO, e.g. "Advanced Legal Knowledge".</td><td class="e">No heading.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>seo_title · seo_description · seo</b><span class="path">Page · Ph.D. Admission</span></td><td>Meta title, description and share card of the <code>/phd</code> page.</td><td class="e">Today's title and description.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>SEO · Meta title / description</b><span class="path">Page · News Post</span></td><td>Moved next to the rest of the SEO fields at the end of the form.</td><td class="e">Article title and standfirst.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>seo_title · seo_description</b><span class="path">Site · Route</span></td><td>No length limit any more. Help text: Google shows about 60 / 155 characters and cuts the rest.</td><td class="e">Still required.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Group → Student</b><span class="path">Home · Testimonials → quotes</span></td><td>New group, shown as its own tab.</td><td class="e">Tab hidden while empty.</td></tr>
+  </table></div>
+</section>
+
+<section id="search">
+  <div class="kick">Site search</div>
+  <h2>Search</h2>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>Core programme first</b></td><td>Searching "MBA" shows the MBA before its specialisations. Same for BBA, BCA, MCA, Law and Pharmacy. Programmes are no longer pushed out by blog posts.</td></tr>
+  </table></div>
+</section>
+
+<section id="data">
+  <div class="kick">No code needed</div>
+  <h2>Data to enter</h2>
+  <p class="sub">Enter these in the CMS, then Publish and Publish to website.</p>
+  <div class="tw"><table>
+    <tr><th>Item</th><th>What to enter</th><th>Where</th></tr>
+    <tr><td><b>Mentoring route</b></td><td>path <code>/about/student-services/mentoring</code> · Section empty · nav_label "Mentoring" · order 16 · seo_title "Mentoring | Chandigarh University, Uttar Pradesh" · eyebrow "Student Services" · title "Mentoring" · surface light</td><td>Site · Route</td></tr>
+    <tr><td><b>Mentoring content</b></td><td>Intro, blocks and photos for the page (optional; until then it shows the card's text)</td><td>Page · Leaf</td></tr>
+    <tr><td><b>Ph.D. programmes</b> · CU-0037</td><td>21 programmes added as drafts by script; add pictures, check, then publish all together</td><td>Data · Ph.D. Programme</td></tr>
+    <tr><td><b>AON in the menu</b></td><td>Title "MBA (Strategic HR) with AON", like the other partner programmes</td><td>Data · Program</td></tr>
+    <tr><td><b>Campus photo crop</b></td><td>Hub · Campus image position → Left</td><td>Page · About</td></tr>
+    <tr><td><b>Hostel rates</b></td><td>SAARC and Non-SAARC rates for each room (only Indian rates exist)</td><td>Page · Hostel Fees → rooms</td></tr>
+    <tr><td><b>Help Center link</b></td><td>Its own address (today it opens Contact Us, the same as the link above it)</td><td>Site · Footer</td></tr>
+  </table></div>
+</section>
+</div>
+<footer><div class="wrap">CU Lucknow CMS · 7 December 2026 · <a href="../">All guides</a></div></footer>
+</body></html>
