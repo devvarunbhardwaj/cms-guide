@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog 11 Dec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D7101A;--ink:#111;--grey:#f3f3f3;--text:#222;--muted:#6b6b6b;--line:#e6e6e6;--bg:#fff;
+  --c-new:#047857;--c-chg:#0369a1;--c-fix:#b45309}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--grey);padding:1px 5px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+.bar .wrap{display:flex;gap:16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;flex:1}
+.bar a{color:#fff;text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8}
+.bar a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:6px}
+.hero{padding:40px 0 16px}
+h1{font:600 clamp(28px,4vw,40px)/1.15 Inter,system-ui,sans-serif;margin:12px 0 14px;max-width:900px}
+h1 i{font:italic 400 1em/1 'Playfair Display',Georgia,serif;color:var(--red)}
+.lede{max-width:720px;color:var(--muted);font-size:17px;margin:0}
+section{padding:40px 0 8px}
+h2{font:600 clamp(22px,3vw,28px)/1.2 Inter,system-ui,sans-serif;margin:8px 0 6px}
+h3{font:600 16px/1.3 Inter,sans-serif;margin:0 0 10px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.stats div{background:var(--grey);padding:18px}
+.stats .num{font:600 30px/1 Inter,sans-serif;margin-bottom:6px}
+.tw{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#fafafa}
+tr:last-child td{border-bottom:0}
+td.f{width:28%}
+td.e{color:var(--muted)}
+.chip{display:inline-block;padding:1px 7px;font-size:11px;font-weight:600;color:#fff;letter-spacing:.04em;margin-right:6px;vertical-align:1px}
+.c-new{background:var(--c-new)}.c-chg{background:var(--c-chg)}.c-fix{background:var(--c-fix)}
+.path{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:16px 0 0}
+.ill{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 18px}
+.ill>div{background:#fff;padding:18px}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ba .arrow{color:var(--red);font-weight:700;font-size:20px}
+.box{border:1px solid var(--line);background:var(--grey);padding:10px;font-size:13px;min-height:54px}
+.box.old{opacity:.65;text-decoration:line-through;text-decoration-color:var(--red)}
+.box.new{background:#fff;border-color:var(--ink)}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+.frames{display:flex;gap:10px;align-items:flex-end}
+.frames div{border:2px solid var(--ink);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--muted)}
+.frames .d{width:120px;height:70px}.frames .t{width:70px;height:90px}.frames .m{width:40px;height:72px}
+.frames .on{border-color:var(--red);color:var(--red)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.flow span.n{border:1px solid var(--ink);padding:6px 10px;background:#fff}
+.flow span.a{color:var(--red);font-weight:700}
+.warn{border-left:4px solid var(--red);background:var(--grey);padding:14px 18px;margin:0 0 12px}
+.warn b{color:var(--ink)}
+details{border:1px solid var(--line);margin-top:12px}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;background:#fafafa}
+footer{padding:48px 0 64px;color:var(--muted);font-size:13px}
+@media (max-width:720px){.stats{grid-template-columns:1fr 1fr}td.f{width:auto}.ba{grid-template-columns:1fr}.ba .arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+<body>
+<div class="bar"><div class="wrap"><span class="kick" style="color:#fff">CU Lucknow · CMS</span>
+<nav><a href="../">All guides</a><a href="#heads-up">Heads-up</a><a href="#phd">Ph.D. pages</a><a href="#lp-phd">Ph.D. advert</a><a href="#fees">Fees</a><a href="#blogs">Programme blogs</a><a href="#faqs">FAQs</a><a href="#blog-form">Blog form</a><a href="#lp">Landing pages</a><a href="#anti-ragging">Anti-Ragging</a><a href="#data">Data to enter</a><a href="#not-yet">Not in this release</a></nav></div></div>
+<div class="wrap">
+<div class="hero">
+  <div class="kick">11 December 2026 · B02 · CMS requests and corrections check (8 Dec)</div>
+  <h1><i>Changelog</i></h1>
+  <p class="lede"><b>Full control of the Ph.D. pages, the Ph.D. advert, programme fees, FAQs, blog forms, landing page titles and a new Anti-Ragging Policy page.</b> The new fields are live in the CMS now. The website shows them from the next website deploy.</p>
+  <div class="stats">
+    <div><div class="num">2</div>pages now built from the CMS</div>
+    <div><div class="num">24</div>new fields</div>
+    <div><div class="num">3</div>fields that work differently</div>
+    <div><div class="num">0</div>fields removed</div>
+  </div>
+  <div class="legend"><span><span class="chip c-new">NEW</span>new field or page</span><span><span class="chip c-chg">CHANGED</span>works differently now</span><span><span class="chip c-fix">FIX</span>bug fixed</span></div>
+</div>
+
+<section id="heads-up">
+  <div class="kick">Read first</div>
+  <h2>Before you enter content</h2>
+  <div class="warn"><b>Nothing changes until you fill it.</b> Every new field is optional. While it is empty, the website keeps showing exactly what it shows today. No existing entry needs editing before it can be published again.</div>
+  <div class="warn"><b>The website needs a deploy.</b> These changes are in the website code, but culko.in is only rebuilt after a successful website deploy. Until then, Publish to website saves your content but the live pages do not change.</div>
+  <div class="warn"><b>Ph.D. message: fill it completely or not at all.</b> Page · Ph.D. Admission → Message needs a heading, name and role. A half-filled message stops Page · Ph.D. Admission from publishing to the website. Each Thrust Area also needs its icon.</div>
+  <div class="warn"><b>Ph.D. programmes: publish all together.</b> Once one Data · Ph.D. Programme entry is published, the website shows only the published ones. Publish all 21 in one go.</div>
+</section>
+
+<section id="phd">
+  <div class="kick">Page · Ph.D. Admission · /phd and all 21 Ph.D. programme pages</div>
+  <h2>Ph.D. pages: full control</h2>
+  <p class="sub">Every piece of text on the Ph.D. overview page and the Ph.D. programme pages can now be changed from the CMS. Until now much of it was written into the website code. All of it lives on <b>Page · Ph.D. Admission</b>.</p>
+  <div class="ill">
+    <div><h3>Where the text came from</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>Headings, eligibility, fees note, Thrust Areas, register card: fixed in website code</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>Page · Ph.D. Admission → Overview, Ph.D. pages and Labels</div></div></div>
+    <div><h3>Register card session line</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>"Session January 2027", fixed</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>Built from Dates · Intake: "January 2027 intake" → "Session January 2027"</div></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Overview · Heading</b><span class="path">Page · Ph.D. Admission → overview_title</span></td><td>The big heading of the <code>/phd</code> hero, e.g. "Ph.D. at Chandigarh University Uttar Pradesh".</td><td class="e">Today's heading.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Overview · Line under the heading</b><span class="path">overview_subtitle</span></td><td>The line under the hero heading. Type <code>{count}</code> where the number of programmes should appear, e.g. "Doctor of Philosophy · {count} disciplines · Full-time and part-time".</td><td class="e">Today's line.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Overview · About paragraph</b><span class="path">overview_about</span></td><td>The About text on <code>/phd</code>. <code>{count}</code> works here too.</td><td class="e">Today's paragraph.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Overview · Hero picture</b><span class="path">overview_image</span></td><td>The <code>/phd</code> hero photo. Recommended 1920 × 1080 px.</td><td class="e">Today's campus photo.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Message</b> (HoD / Chancellor)<span class="path">hod_message · heading, name, role, paragraphs, portrait</span></td><td>The message block on <code>/phd</code> and on every Ph.D. programme page. Client request: "No option in CMS to update HoD message".</td><td class="e">As today: the school's message, else the Chancellor's.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Eligibility paragraph</b><span class="path">eligibility</span></td><td>The shared eligibility text in "Eligibility &amp; Fees". A programme's own eligibility (Data · Ph.D. Programme) still wins on its page.</td><td class="e">Today's paragraph.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Short eligibility</b><span class="path">eligibility_short</span></td><td>The one-liner in the facts strip under the hero, e.g. "Master's degree (min 55%)".</td><td class="e">"Master's degree (min 55%)".</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Duration</b><span class="path">duration</span></td><td>e.g. "3 Years".</td><td class="e">"3 Years".</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Exemption note</b><span class="path">exemption_note</span></td><td>The line about NET / JRF / GATE holders being exempt from the written test.</td><td class="e">Today's line.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Thrust Areas of Research</b><span class="path">thrust_areas · title, body, icon</span></td><td>The research areas on <code>/phd</code> and the advert. Add, remove and reorder. Each row needs an icon.</td><td class="e">Today's eight areas.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Labels</b><span class="path">labels · 61 fields</span></td><td>Every heading, tab name and small text on the Ph.D. pages, one field per line: section tabs, "Research <i>Areas</i>", "Eligibility &amp; <i>Fees</i>", About-card facts (Mode, Admission, Registration fee ₹1,100), fee note, register card text, Programs-menu "Ph.D. Overview" link. Each field's help text quotes today's wording. <code>*Word*</code> makes a word red.</td><td class="e">Today's wording, field by field.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Register card session line</b><span class="path">labels → form_session</span></td><td>Now follows Dates · Intake, so it changes when the intake changes. Fill the label only to override it.</td><td class="e">"Session" + the intake.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Disciplines · Cards</b> (help text)<span class="path">disciplines</span></td><td>Answering "What is the use of this here?": these cards feed the discipline cards on <code>/admissions/after-post-graduation</code>, and give a stand-in picture to a Ph.D. programme that has no card picture of its own. A programme with its own picture in Data · Ph.D. Programme does not need a row here. Nothing was removed.</td><td class="e">—</td></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>Chat bot hidden on Ph.D. pages</b></td><td>The CU Assistant bot no longer loads on <code>/phd</code>, <code>/lp/phd</code>, the after-post-graduation page or any Ph.D. programme page. Client request: "Remove Bot from PhD Pages".</td><td class="e">—</td></tr>
+  </table></div>
+</section>
+
+<section id="lp-phd">
+  <div class="kick">Page · Landing Page (ads) · /lp/phd</div>
+  <h2>Ph.D. advert in the CMS</h2>
+  <p class="sub">Client: "no page connected with PhD Landing Page". The advert can now be built as an ordinary landing page with the path <code>phd</code>. A draft copy of today's advert (7 sections, 29 pictures) is ready to be created by script. Until a <code>phd</code> landing page is published, the website keeps today's advert.</p>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Tracks → Pictogram picture</b><span class="path">LP › tracks entry → iconImage</span></td><td>A small picture per entry, used for the eight "Why pursue a Ph.D." lines. The entry heading is now optional, but an entry needs a heading or a description.</td><td class="e">The icon choice, or the entry's number.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Courses → List from</b><span class="path">LP › courses → source</span></td><td>Pick "Ph.D. programmes" to list every published Ph.D. programme automatically.</td><td class="e">The tabs typed in the section.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Use only what is typed here</b><span class="path">skipDefaults · on the 15 section kinds that Page · LP Defaults fills</span></td><td>Stops LP Defaults filling empty eyebrows and intros in that section. The Ph.D. advert uses it so its tables and campus cards stay as designed.</td><td class="e">Empty fields are filled from LP Defaults, as today.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Already possible</b></td><td>Quote photos (Nobel laureates), icon card slider (Thrust Areas), dates table linked to Ph.D. Admission, campus cards with photos and highlights with a photo already existed. Together with the three fields above, the whole advert fits.</td><td class="e">—</td></tr>
+  </table></div>
+</section>
+
+<section id="fees">
+  <div class="kick">Data · Program · Page · Program Defaults</div>
+  <h2>Programme fees</h2>
+  <div class="ill">
+    <div><h3>Empty fee rows</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>Semester Fee (For Indian Students) · 169900/- INR<br>SAARC Fee · —<br>International Fee · —</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>Semester Fee · 169900/- INR</div></div></div>
+    <div><h3>Other Fee Details (like the Mohali site)</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>Not available</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span><b>Other Fee Details</b><br>Examination Fee · 2500/- INR<br>Security · 2000/- INR<br>Uniform Fee · 2850/- INR</div></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>Empty SAARC / International rows hidden</b></td><td>A fee row only shows when that fee is filled. The Indian row always shows. The Duration cell resizes to fit.</td><td class="e">—</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Fee table · Indian row</b><span class="path">Page · Program Defaults → Labels → fee_row_indian</span></td><td>The label of the first fee row, for every programme. Change it to <b>Semester Fee</b>, as the client asked (see <a href="#data">Data to enter</a>).</td><td class="e">Required field.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Other Fee Details · Heading</b><span class="path">Page · Program Defaults → other_fees_heading</span></td><td>The heading row of the second table, e.g. "Other Fee Details".</td><td class="e">No heading row.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Other Fee Details · Rows</b><span class="path">Page · Program Defaults → other_fees · fee name + amount</span></td><td>One shared table shown under the fee table on every programme page. One place to update for all programmes.</td><td class="e">No table.</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Fees · Other fees (override)</b><span class="path">Data · Program → other_fees</span></td><td>Only for a programme whose other fees differ. Its rows replace the shared ones on that page.</td><td class="e">The shared rows.</td></tr>
+  </table></div>
+</section>
+
+<section id="blogs">
+  <div class="kick">Data · Program · Data · School</div>
+  <h2>Programme blogs</h2>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>News · Articles now shown</b><span class="path">Data · Program → latest_articles · Data · School → latest_articles</span></td><td>Client: "Blogs selected and published on Program page NOT reflecting". The "Latest Articles and Blogs" section now shows the posts picked here, in this order. The same fix applies to school pages.</td><td class="e">The default posts from Home · News → Articles.</td></tr>
+  </table></div>
+</section>
+
+<section id="faqs">
+  <div class="kick">FAQ items everywhere: programme, school, education loan, placements, admission pathways</div>
+  <h2>FAQs</h2>
+  <div class="ill">
+    <div><h3>Links in answers</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>Plain text only</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>Visit the <u>scholarship page</u> for details.<br><code>[scholarship page](/admissions/scholarships)</code></div></div></div>
+    <div><h3>Custom tabs</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>Dropdown: eligibility, application, fees-coverage…</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>Type any name: "Admissions", "Fees", "Hostel"…</div></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Answer</b><span class="path">FAQ item → answer · now a Markdown box</span></td><td>Add links with the link button, or type <code>[link text](https://…)</code>. <b>Bold</b> and line breaks also work. Existing answers look exactly the same.</td><td class="e">Required, as before.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Tab</b><span class="path">FAQ item → tab · now free text (max 60)</span></td><td>Type the tab the question sits under. Programme and school FAQs now show tabs when any question has one. Tabs appear in the order they are first used. Same name = same tab (capitals and spaces don't matter). A question with no tab goes under the first tab.</td><td class="e">No tabs: one plain list, as today.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Education-loan FAQ</b></td><td>Keeps its five tabs in the same order. Any other tab name you type is added after them.</td><td class="e">—</td></tr>
+  </table></div>
+</section>
+
+<section id="blog-form">
+  <div class="kick">Page · Blog Post</div>
+  <h2>Form on blog posts</h2>
+  <p class="sub">Client: "LSQ form is showing on PhD blog which is not relevant". Each post can now choose its form. The list of forms is kept in one place on the website, so program-specific forms can be added later without changing the blog template.</p>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Form to show</b><span class="path">Page · Blog Post → form · default / phd / none</span></td><td><b>default</b>: the general LeadSquared admission form. <b>phd</b>: the Ph.D. admission form, with the same fields, checks and thank-you screen as on the Ph.D. pages. Every Apply button and register card on that post opens it. <b>none</b>: the post's own Apply buttons are hidden. The site-wide Register tab and mobile bar stay.</td><td class="e">The general form, as today.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Lead details</b></td><td>No new tracking was added. LeadSquared already records source and UTM. The Ph.D. form already sends the full page address, including the post slug and UTM tags.</td><td class="e">—</td></tr>
+  </table></div>
+</section>
+
+<section id="lp">
+  <div class="kick">Page · Landing Page (ads) → Hero</div>
+  <h2>Landing page titles</h2>
+  <p class="sub">Client: "red text automatically coming in next line … features like to select font size". Two new choices on the hero. Free font sizes were not added, because they break the design on phones. The three sizes are tuned for every screen.</p>
+  <div class="ill">
+    <div><h3>Red text placement</h3><div class="ba">
+      <div class="box old"><span class="tag">Auto</span>Transform Your Legal Aspirations Into a<br><span style="color:var(--red)">Successful Career</span></div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">Same line</span>Transform Your Legal Aspirations Into a <span style="color:var(--red)">Successful Career</span></div></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Red text on its own line</b><span class="path">Hero → accentLine · auto / ownLine / sameLine</span></td><td><b>ownLine</b> always puts the red words on a new line. <b>sameLine</b> keeps them in the sentence. <b>auto</b> is today's behaviour.</td><td class="e">Auto (today).</td></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Title size</b><span class="path">Hero → titleSize · default / small / large</span></td><td>Pick small for long titles, large for short ones.</td><td class="e">Default (today).</td></tr>
+  </table></div>
+</section>
+
+<section id="anti-ragging">
+  <div class="kick">Page · Legal · /anti-ragging-policy</div>
+  <h2>Anti-Ragging Policy page</h2>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th><th>If left empty</th></tr>
+    <tr><td class="f"><span class="chip c-new">NEW</span><b>Which page → anti-ragging-policy</b><span class="path">Page · Legal → page</span></td><td>Create a Page · Legal entry, pick <b>anti-ragging-policy</b>, add title and text (same editor as Privacy Policy). Publishing it creates <code>/anti-ragging-policy</code> with the legal page design, adds it to the sitemap, and switches the footer "Anti Ragging Cell" link from the PDF to the page.</td><td class="e">No page. The footer keeps the PDF link.</td></tr>
+  </table></div>
+</section>
+
+<section id="data">
+  <div class="kick">No code needed</div>
+  <h2>Data to enter</h2>
+  <p class="sub">Enter these in the CMS, then Publish and Publish to website. Items marked "script" can be pre-filled for you as drafts with today's text. Ask the dev team.</p>
+  <div class="tw"><table>
+    <tr><th>Item</th><th>What to enter</th><th>Where</th></tr>
+    <tr><td><b>Semester Fee label</b></td><td>Fee table · Indian row → "Semester Fee" (script available)</td><td>Page · Program Defaults → Labels</td></tr>
+    <tr><td><b>Other Fee Details</b></td><td>Heading "Other Fee Details" and the rows (Examination Fee, Security, Uniform Fee and amounts)</td><td>Page · Program Defaults</td></tr>
+    <tr><td><b>Ph.D. programmes</b></td><td>21 programmes (script available, drafts). Check, add pictures, then publish all together. The collection is empty on the live CMS today.</td><td>Data · Ph.D. Programme</td></tr>
+    <tr><td><b>Ph.D. page text</b></td><td>Overview, eligibility, duration, Thrust Areas and labels with today's wording (script available), so you can see and edit it</td><td>Page · Ph.D. Admission</td></tr>
+    <tr><td><b>Ph.D. message</b></td><td>Heading, name, role, paragraphs and portrait of the person who should sign the Ph.D. message</td><td>Page · Ph.D. Admission → Message</td></tr>
+    <tr><td><b>Ph.D. advert</b></td><td>Landing page with path <code>phd</code> (script available, draft with today's 7 sections). Review and publish.</td><td>Page · Landing Page (ads)</td></tr>
+    <tr><td><b>Ph.D. blog posts</b></td><td>Form to show → phd on every Ph.D. post</td><td>Page · Blog Post</td></tr>
+    <tr><td><b>Anti-Ragging Policy</b></td><td>New entry, page anti-ragging-policy, with the policy text from the Drive folder</td><td>Page · Legal</td></tr>
+    <tr><td><b>Partner logos</b></td><td>Re-upload logos so all have the same transparent background (SAS and similar), plus a dark-background version where needed</td><td>Data · Program → logo · logo_on_dark</td></tr>
+  </table></div>
+</section>
+
+<section id="not-yet">
+  <div class="kick">For the record</div>
+  <h2>Not in this release</h2>
+  <div class="tw"><table>
+    <tr><th>Item</th><th>Why</th></tr>
+    <tr><td><b>Orientation page</b> and <b>culko.in/chandigarh-university-uttar-pradesh</b> (wiki-style)</td><td>Waiting for the designs and content from the Drive folder.</td></tr>
+    <tr><td><b>ACP page</b></td><td>Already on the site and in the CMS. Only the design match is left.</td></tr>
+    <tr><td><b>Programme name in the hero, tablet hero, News Post meta fields, mentoring page, search order</b></td><td>Done in the 7 Dec release (<a href="../changelog-2026-12-07/">changelog</a>). They show on culko.in after the next website deploy.</td></tr>
+    <tr><td>Trailing-slash redirects, crawling, course-fees filter, design corrections (CU-0040 … CU-0107), infrastructure accordion</td><td>Website-only work, outside the CMS. Tracked separately.</td></tr>
+  </table></div>
+</section>
+</div>
+<footer><div class="wrap">CU Lucknow CMS · 11 December 2026 · <a href="../">All guides</a></div></footer>
+</body></html>
