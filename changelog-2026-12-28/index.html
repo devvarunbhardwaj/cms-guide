@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog 28 Dec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D7101A;--ink:#111;--grey:#f3f3f3;--text:#222;--muted:#6b6b6b;--line:#e6e6e6;--bg:#fff;
+  --c-new:#047857;--c-chg:#0369a1;--c-fix:#b45309}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--grey);padding:1px 5px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+.bar .wrap{display:flex;gap:16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;flex:1}
+.bar a{color:#fff;text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8}
+.bar a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:6px}
+.hero{padding:40px 0 16px}
+h1{font:600 clamp(28px,4vw,40px)/1.15 Inter,system-ui,sans-serif;margin:12px 0 14px;max-width:900px}
+h1 i{font:italic 400 1em/1 'Playfair Display',Georgia,serif;color:var(--red)}
+.lede{max-width:720px;color:var(--muted);font-size:17px;margin:0}
+section{padding:40px 0 8px}
+h2{font:600 clamp(22px,3vw,28px)/1.2 Inter,system-ui,sans-serif;margin:8px 0 6px}
+h3{font:600 16px/1.3 Inter,sans-serif;margin:0 0 10px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.stats div{background:var(--grey);padding:18px}
+.stats .num{font:600 30px/1 Inter,sans-serif;margin-bottom:6px}
+.tw{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#fafafa}
+tr:last-child td{border-bottom:0}
+td.f{width:28%}
+td.e{color:var(--muted)}
+.chip{display:inline-block;padding:1px 7px;font-size:11px;font-weight:600;color:#fff;letter-spacing:.04em;margin-right:6px;vertical-align:1px}
+.c-new{background:var(--c-new)}.c-chg{background:var(--c-chg)}.c-fix{background:var(--c-fix)}
+.path{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:16px 0 0}
+.ill{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 18px}
+.ill>div{background:#fff;padding:18px}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ba .arrow{color:var(--red);font-weight:700;font-size:20px}
+.box{border:1px solid var(--line);background:var(--grey);padding:10px;font-size:13px;min-height:54px}
+.box.old{opacity:.65;text-decoration:line-through;text-decoration-color:var(--red)}
+.box.new{background:#fff;border-color:var(--ink)}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+.frames{display:flex;gap:10px;align-items:flex-end}
+.frames div{border:2px solid var(--ink);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--muted)}
+.frames .d{width:120px;height:70px}.frames .t{width:70px;height:90px}.frames .m{width:40px;height:72px}
+.frames .on{border-color:var(--red);color:var(--red)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.flow span.n{border:1px solid var(--ink);padding:6px 10px;background:#fff}
+.flow span.a{color:var(--red);font-weight:700}
+.warn{border-left:4px solid var(--red);background:var(--grey);padding:14px 18px;margin:0 0 12px}
+.warn b{color:var(--ink)}
+details{border:1px solid var(--line);margin-top:12px}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;background:#fafafa}
+footer{padding:48px 0 64px;color:var(--muted);font-size:13px}
+@media (max-width:720px){.stats{grid-template-columns:1fr 1fr}td.f{width:auto}.ba{grid-template-columns:1fr}.ba .arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+<body>
+<div class="bar"><div class="wrap"><span class="kick" style="color:#fff">CU Lucknow · CMS</span>
+<nav><a href="../">All guides</a><a href="#editor">Editor</a><a href="#old-posts">Old posts</a><a href="#not-yet">Not in this release</a></nav></div></div>
+<div class="wrap">
+<div class="hero">
+  <div class="kick">28 December 2026 · B04 · Blog links</div>
+  <h1><i>Changelog</i></h1>
+  <p class="lede"><b>A writer's link stays one link, "B.Tech" is no longer a website, and culko.in links use https.</b> New posts are fixed in the editor. Old posts are fixed when they are published to the website. No post needs editing.</p>
+  <div class="stats">
+    <div><div class="num">73</div>split links joined back</div>
+    <div><div class="num">~60</div>fake links removed</div>
+    <div><div class="num">157</div>culko.in links now https</div>
+    <div><div class="num">0</div>posts to edit by hand</div>
+  </div>
+  <div class="legend"><span><span class="chip c-chg">CHANGED</span>works differently now</span><span><span class="chip c-fix">FIX</span>bug fixed</span></div>
+</div>
+
+<section id="editor">
+  <div class="kick">Blog and news editor · new content</div>
+  <h2>Editor</h2>
+  <div class="ill">
+    <div><h3>Link on "Explore B.Tech Robotics &amp; Automation Programs"</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span>3 links: Explore · <code>http://B.Tech</code> · Robotics &amp; Automation Programs</div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span>1 link, the writer's address</div></div></div>
+    <div><h3>Link typed as www.culko.in</h3><div class="ba">
+      <div class="box old"><span class="tag">Before</span><code>http://www.culko.in</code></div><div class="arrow">→</div>
+      <div class="box new"><span class="tag">After</span><code>https://www.culko.in</code></div></div></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>No automatic links on paste</b></td><td>Pasted text no longer turns "word.word" (B.Tech, B.Sc, B.Com) into links. Only links the writer adds exist. Pasting a URL over selected text still links it.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>https by default</b></td><td>An address typed in the Link box without <code>https://</code> gets <code>https://</code>. Before, <code>www.culko.in</code> became a broken link on the page.</td></tr>
+  </table></div>
+</section>
+
+<section id="old-posts">
+  <div class="kick">All published blogs and news · on Publish to website</div>
+  <h2>Old posts</h2>
+  <p class="sub">The bad links are saved inside old posts. They are now corrected each time the website is published, so culko.in is clean after the next Publish to website. The CMS editor still shows the old link inside an old post until someone re-links it.</p>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>What it does</th></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>Split links joined back</b></td><td>"B.Tech" inside the writer's link takes the writer's address again: one link, as in the PDF. 73 links in blogs.</td></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>Fake links removed</b></td><td>B.Tech, B.Sc, B.Com, M.Tech on their own, and run-together words like "industries.In", are plain text again.</td></tr>
+    <tr><td class="f"><span class="chip c-fix">FIX</span><b>culko.in links on https</b></td><td>Every <code>http://culko.in</code> or <code>http://www.culko.in</code> link in text, tables and buttons goes out as <code>https://www.culko.in</code>. 153 in blogs, 4 in news. Clears the SEMrush HTTP warning for these.</td></tr>
+    <tr><td class="f"><span class="chip c-chg">CHANGED</span><b>Real websites kept</b></td><td>Mentions of real sites stay linked as written: cisce.org, jeemain.nta.nic.in, satnamsandhu.in, Kampus.vc and 8 more.</td></tr>
+  </table></div>
+</section>
+
+<section id="not-yet">
+  <div class="kick">For the record</div>
+  <h2>Not in this release</h2>
+  <div class="tw"><table>
+    <tr><th>Item</th><th>Why</th></tr>
+    <tr><td><b>Trailing-slash 301</b> (<code>/blog/x/</code> → <code>/blog/x</code>)</td><td>The CMS does not serve URLs. It is one line in the AWS CloudFront function. Canonical tags, sitemap and internal links already have no trailing slash.</td></tr>
+    <tr><td><b>http links to other websites</b></td><td>Not changed to https: some of those sites may not support it.</td></tr>
+  </table></div>
+</section>
+</div>
+<footer><div class="wrap">CU Lucknow CMS · 28 December 2026 · <a href="../">All guides</a></div></footer>
+</body></html>
